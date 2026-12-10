@@ -179,6 +179,24 @@ class BlindAlias(Base):
         self.assertIn("devqueue", text)
 
 
+class BlindVersus(Base):
+    def test_A2_6_versus_packs_two_versions_only(self):
+        """--versus 只放当前简历和另一个版本，用于两版对比评审，不混入合成候选人。"""
+        self.seed()
+        (self.data / "market/bench/top.toml").write_text(BENCH.format(v=1))
+        other = self.tmp / "old.toml"
+        other.write_text(RESUME.replace("重构 IM 同步", "旧版写法"))
+        r = self.so("blind", "--target", "对比", "--versus", str(other))
+        files = sorted(Path(r["pack"]).glob("*.txt"))
+        self.assertEqual(len(files), 2)
+        text = "\n".join(f.read_text() for f in files)
+        self.assertIn("旧版写法", text)
+        self.assertNotIn("王小明", text)
+        self.assertNotIn("主导客户端架构", text)
+        key = json.loads(Path(r["key"]).read_text())
+        self.assertEqual(sorted(key.values()), sorted(["resume/resume.zh.toml", "versus:old.toml"]))
+
+
 class Render(Base):
     def setUp(self):
         super().setUp()

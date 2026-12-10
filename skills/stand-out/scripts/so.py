@@ -13,9 +13,10 @@ render zh|en [--final --name 描述]
                              不带 --final：写到 <数据>/build/（不进 git）
                              带 --final：写到 <数据>/final/YYYY-MM-DD_简历_<描述>_<lang>.pdf（进 git）
                              输出 pages、kangxi（文字层里变成康熙部首的字，非空就要换字体）、photo、template
-blind [--target X] [--lang zh|en]
+blind [--target X] [--lang zh|en] [--versus 另一版.toml]
                              把简历和 market/bench/*.toml 转成同一格式的纯文本，去掉姓名、联系方式和合成标记，
                              打乱成 A、B、C… 写进评审包 build/blind/<X>/；对照表写到 build/blind-keys/<X>.json
+                             带 --versus：只放当前版和另一版两份，用来比较两个版本（不混入合成候选人）
                              简历顶层 blind_mask 里的词（如开源项目名）换成化名：写成表 { 真名 = "化名" } 用给定化名；写成列表用 项目1、项目2…（占位符本身可能暴露真人，优先用表）
 save -m MESSAGE              git 提交并推送；推送失败保留本地提交，下次一起推
                              MESSAGE 用 Conventional Commits（如 docs(facts): add E12 agent-quay v0.3），
@@ -226,17 +227,24 @@ def secrets_of(d):
 def cmd_blind(a):
     target = a.target or "通用"
     user = DATA / "resume" / f"resume.{a.lang}.toml"
-    bench = sorted((DATA / "market" / "bench").glob("*.toml"))
-    if not user.exists() or not bench:
-        out({"ok": False, "error": "需要简历 TOML 和至少一份 market/bench/*.toml", "resume": str(user)}, 1)
+    if a.versus:
+        others = [Path(a.versus).expanduser()]
+        if not others[0].exists():
+            out({"ok": False, "error": "--versus 指向的文件不存在", "versus": str(others[0])}, 1)
+    else:
+        others = sorted((DATA / "market" / "bench").glob("*.toml"))
+    if not user.exists() or not others:
+        out({"ok": False, "error": "需要简历 TOML 和至少一份 market/bench/*.toml（或 --versus 另一个版本）", "resume": str(user)}, 1)
     docs, secrets = [], []
-    for p in [user, *bench]:
+    for p in [user, *others]:
         try:
             d = load_toml(p)
         except tomllib.TOMLDecodeError as e:
             out({"ok": False, "error": f"TOML 解析失败：{p.name}：{e}"}, 1)
         secrets += secrets_of(d)
-        docs.append((str(p.relative_to(DATA if p == user else DATA / "market")), flatten(d)))
+        name = (str(p.relative_to(DATA)) if p == user else
+                f"versus:{p.name}" if a.versus else str(p.relative_to(DATA / "market")))
+        docs.append((name, flatten(d)))
     for s in sorted(set(secrets), key=len, reverse=True):
         docs = [(n, t.replace(s, "[候选人]")) for n, t in docs]
     masks = load_toml(user).get("blind_mask", [])
@@ -292,6 +300,7 @@ def main():
     r = s.add_parser("render"); r.add_argument("lang", choices=["zh", "en"]); r.add_argument("--final", action="store_true")
     r.add_argument("--name"); r.set_defaults(f=cmd_render)
     b = s.add_parser("blind"); b.add_argument("--target"); b.add_argument("--lang", choices=["zh", "en"], default="zh")
+    b.add_argument("--versus", help="另一个版本的简历 TOML：只放当前版和它两份，做两版对比评审")
     b.set_defaults(f=cmd_blind)
     v = s.add_parser("save"); v.add_argument("-m", "--message", required=True); v.set_defaults(f=cmd_save)
     a = p.parse_args()
