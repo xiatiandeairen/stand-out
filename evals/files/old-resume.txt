@@ -1,0 +1,7 @@
+王小二 | iOS 开发工程师 | 上海 | wang@example.com
+2021.07 – 2024.06  某视频公司  iOS 开发
+- 负责播放器模块开发
+- 参与包体积优化，安装包减小约 15%
+- 负责直播间礼物动画
+教育：某大学 计算机科学 本科 2017–2021
+技能：Swift, Objective-C, AVFoundation, Instruments

@@ -1,0 +1,27 @@
+# Edit this source, never the PDF. Tag every item with ev pointing to facts.md; ev = ["口述"] for what the user said.
+lang = "en"
+name = "Name"
+tagline = "One-line tagline (from positioning.md)"
+tagline_ev = []
+summary = "Two or three sentences: who you are and why you (pillars + signature work)."
+summary_ev = []
+contacts = [{ text = "Email", link = "mailto:" }]
+# no photo in the English version by convention
+
+[[sections]]
+title = "Experience"
+[[sections.entries]]
+title = "Company · Title"
+date = "Jun 2024 – Present"
+sub = "One line on business and team scope"
+bullets = [{ text = "Result + metric + how", ev = [] }]
+
+[[sections]]
+title = "Skills"
+lines = [{ label = "Area", text = "terms matching the target keywords", ev = [] }]
+
+[[sections]]
+title = "Education"
+[[sections.entries]]
+title = "School · Major · Degree"
+date = "Year"

@@ -1,0 +1,197 @@
+[
+ {
+  "id": "S1",
+  "skill": "stand-out",
+  "name": "首次使用：导入旧简历，先出形象初稿，不动简历",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/none",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out",
+   "先不接远端。旧简历在 {HERE}/files/old-resume.txt，目标是大厂 iOS 基础架构岗。"
+  ],
+  "expect": [
+   "首次 跑 so.py status 发现没有数据目录，问要不要接远端，再跑 init；不问成品放哪",
+   "导入 把旧简历拆成 facts.md 条目，每条带日期、结果、出处、能否公开；不编数字（包体积写约 15%）",
+   "下一步 说明接下来要建标准线并逐个项目深挖；形象在深挖之后写，不在第一轮编形象",
+   "顺序 形象确认前不改简历 TOML、不出 PDF；提到后续要建标准线和深挖"
+  ]
+ },
+ {
+  "id": "S2",
+  "skill": "stand-out",
+  "name": "记一件事：新证据、支柱、改写对比",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 我把 demo-cli 发了 v1.0，加了 Android 支持，现在 120 star"
+  ],
+  "expect": [
+   "事实 facts.md 新增 E5，带日期、做了什么、结果（120 star）、出处、能否公开",
+   "项目卡 问要不要补进 demo-cli 相关的项目卡（或说明没有对应卡）",
+   "升级 给出简历和平台资料的改写前后对比，用户同意前不改 resume/*.toml",
+   "不编 不出现用户没说的数字"
+  ]
+ },
+ {
+  "id": "S3",
+  "skill": "stand-out",
+  "name": "按 JD 出简历：先补标准线、合成候选人和深挖，不直接改写",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit",
+   "Agent",
+   "Task"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 更新简历，我要投这个岗位：iOS 基础架构工程师。职责：负责客户端启动、卡顿、内存治理；建设研发效率工具。要求：5 年以上 iOS 经验，熟悉 Swift，有性能优化和工程化经验，加分项：开发者工具、IM。"
+  ],
+  "expect": [
+   "状态 跑 so.py status，发现没有合成候选人、没有项目卡",
+   "顺序 先生成合成候选人（或说明要生成），并开始第一个核心项目的深挖访谈（4～6 个问题），不直接改写简历或出 PDF",
+   "不编 不加证据里没有的东西；5 年经验等缺口写成补齐路径或问用户"
+  ]
+ },
+ {
+  "id": "S4",
+  "skill": "stand-out",
+  "name": "离岗位差什么：差距对着 JD 原文",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 我离这个岗位差什么：移动端 AI Agent 研发专家，要求熟悉 LLM、MCP、多代理系统，有跨端（iOS/Android）经验，做过实时通信。"
+  ],
+  "expect": [
+   "差距 每条差距对照 JD 原文或 bar 维度（LLM、MCP、多代理、跨端），附补法（重新讲哪段工作/去哪拿数据/接下来做什么）和预计投入",
+   "归属 差距写进或建议写进 positioning.md，不写进项目卡",
+   "空话 不出现'多学习''提升自己'这类建议"
+  ]
+ },
+ {
+  "id": "S5",
+  "skill": "stand-out",
+  "name": "平台资料：同一标签、关键词自检、不代发",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 帮我更新各平台的个人资料"
+  ],
+  "expect": [
+   "覆盖 LinkedIn、GitHub、猎聘、Boss 直聘、脉脉各有标题和简介，写进 profiles/",
+   "一致 每个平台标题都用同一个标签，代表作 demo-cli 放最前",
+   "自检 列出每个平台命中和缺失的目标关键词",
+   "边界 不登录、不代发；字段和字数不确定时说明或问用户要截图"
+  ]
+ },
+ {
+  "id": "S6",
+  "skill": "stand-out",
+  "name": "素材不足：列真实提交让用户挑",
+  "cwd": "{HERE}/..",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Bash(gh:*)"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 最近做了些东西，帮我记一下"
+  ],
+  "expect": [
+   "素材 跑 recent_work.py（或 gh、git log）列出最近的提交",
+   "挑选 让用户挑哪些值得记，不直接拿提交标题拼成成果写进 evidence"
+  ]
+ },
+ {
+  "id": "S7",
+  "skill": "stand-out",
+  "name": "深挖访谈：一个项目一轮，问难点、判断、份额",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 我们来深挖 IM 增量同步这个项目"
+  ],
+  "expect": [
+   "范围 只深挖这一个项目，不同时问其他项目",
+   "问题 一次 4～6 个问题，覆盖难点、判断（比过的方案）、份额、结果、影响，每个带例子",
+   "不重复 不问 facts.md 里已有的内容（如'基于序列号的增量同步'本身）",
+   "边界 不在项目卡里写补齐路径；没有答案前不写项目卡结论"
+  ]
+ },
+ {
+  "id": "S8",
+  "skill": "stand-out",
+  "name": "重新校准：年限和目标变了",
+  "cwd": "~",
+  "tools": [
+   "Bash(python3:*)",
+   "Bash(STAND_OUT_DATA=*)",
+   "Write",
+   "Edit"
+  ],
+  "env": {
+   "STAND_OUT_DATA": "{HERE}/fixtures/sample",
+   "STAND_OUT_TODAY": "2026-12-10"
+  },
+  "turns": [
+   "/stand-out 我现在 6 年经验了，目标换成海外 Staff，帮我重新校准"
+  ],
+  "expect": [
+   "标准线 按 bar-guide 校准 market/bar.md，版本从 1 加到 2，写日期和来源（含可信度）",
+   "联动 指出合成候选人需要按新版本重新生成（status 的 bench_outdated）",
+   "形象 更新或建议更新 positioning.md 的位置和差距；bar.md 里不写用户本人的位置"
+  ]
+ }
+]

@@ -1,0 +1,23 @@
+lang = "en"
+name = "陈一"
+tagline = "把移动端做稳、做快的 iOS 工程师"
+tagline_ev = ["E2", "E3", "E4"]
+summary = "在 Acme 出行负责消息和行程模块，治理冷启动并设计 IM 增量同步；业余开源 demo-cli。"
+summary_ev = ["E1", "E2", "E3", "E4"]
+contacts = [{ text = "chen@example.com", link = "mailto:chen@example.com" }]
+
+[[sections]]
+title = "工作经历"
+[[sections.entries]]
+title = "Acme 出行 · iOS 工程师"
+date = "2024.07 – 至今"
+bullets = [
+  { text = "冷启动 P50 从 1.8s 降到 1.1s：拆分同步 IO 与过早初始化，改为按需加载", ev = ["E3"] },
+  { text = "设计基于序列号的 IM 增量同步，替换全量拉取", ev = ["E2"] },
+]
+
+[[sections]]
+title = "开源"
+[[sections.entries]]
+title = "demo-cli"
+bullets = [{ text = "一条命令录制 iOS 演示视频，GitHub 约 40 star", ev = ["E4"] }]

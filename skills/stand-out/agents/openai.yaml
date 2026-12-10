@@ -1,0 +1,5 @@
+interface:
+  display_name: "Stand Out"
+  short_description: "Career edge: benchmark peers, define a memorable professional image, write a resume with real height, and make recruiters find and remember you"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,27 @@
+# 只改这份源文件，不改 PDF。每条内容用 ev 标出引自 facts.md 的哪一条；用户口述的写 ev = ["口述"]。
+lang = "zh"
+name = "姓名"
+tagline = "一句话标签（来自 positioning.md）"
+tagline_ev = []
+summary = "两三句：你是谁、凭什么（支柱 + 代表作）。"
+summary_ev = []
+contacts = [{ text = "邮箱", link = "mailto:" }]
+# photo = "photo.jpg"
+
+[[sections]]
+title = "工作经历"
+[[sections.entries]]
+title = "公司 · 职位"
+date = "2024.06 – 至今"
+sub = "一句话说明业务和团队范围"
+bullets = [{ text = "结果 + 量化 + 做法", ev = [] }]
+
+[[sections]]
+title = "技能"
+lines = [{ label = "方向", text = "与目标关键词一致的用词", ev = [] }]
+
+[[sections]]
+title = "教育"
+[[sections.entries]]
+title = "学校 · 专业 · 学位"
+date = "年份"
