@@ -215,8 +215,11 @@ def flatten(d):
 
 
 def secrets_of(d):
-    vals = [d.get("name", "")] + [c.get("text", "") if isinstance(c, dict) else str(c) for c in d.get("contacts", [])]
-    return [v for v in vals if v and len(v) >= 2]
+    """能认出人的字符串：姓名、邮箱、电话、个人链接。城市这类联系信息不算，否则会把正文里的"北京邮电大学"替换坏。"""
+    contacts = [c.get("text", "") if isinstance(c, dict) else str(c) for c in d.get("contacts", [])]
+    ident = [c for c in contacts if "@" in c or re.search(r"https?://|github\.com|linkedin\.com", c, re.I)
+             or len(re.sub(r"\D", "", c)) >= 7]
+    return [v for v in [d.get("name", "")] + ident if v and len(v) >= 2]
 
 
 def cmd_blind(a):

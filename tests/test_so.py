@@ -136,6 +136,21 @@ class Blind(Base):
         self.assertIn("重构 IM 同步", (pack / f"{user}.txt").read_text())
 
 
+class BlindKeepsLocations(Base):
+    def test_A2_3_location_contact_not_scrubbed_from_content(self):
+        """联系方式里的城市名不是身份信息，不能把正文里的"北京邮电大学"替换坏。"""
+        self.seed()
+        bench = BENCH.format(v=1).replace('contacts = [{ text = "bench@example.com" }]',
+                                          'contacts = [{ text = "北京" }, { text = "bench@example.com" }]')
+        bench += '\n[[sections]]\ntitle = "教育"\n[[sections.entries]]\ntitle = "北京邮电大学 · 硕士"\n'
+        (self.data / "market/bench/top.toml").write_text(bench)
+        r = self.so("blind")
+        text = "\n".join(f.read_text() for f in Path(r["pack"]).glob("*.txt"))
+        self.assertIn("北京邮电大学", text)
+        self.assertNotIn("[候选人]邮电", text)
+        self.assertNotIn("bench@example.com", text)
+
+
 class Render(Base):
     def setUp(self):
         super().setUp()
