@@ -28,7 +28,7 @@ disable-model-invocation: true
 2. 深挖：核心项目没有项目卡的，按 [references/interview.md](references/interview.md) 每个项目单独一轮访谈。完成判据：每个核心项目都有经用户确认的项目卡。
 3. 形象：`positioning.md` 对照当前 bar 写出你的位置、三类公司各一句"你凭什么"、差距和补法。完成判据：用户确认过这一版形象。
 4. 写作：读用户的 `style.md`，按"拔高"一节改写 `resume/resume.zh.toml` 和 `resume.en.toml`，每条带 `ev`。完成判据：两份 TOML 里没有空的 `ev`；对照 [references/standards.md](references/standards.md) 的 R1～R9 自查过。
-5. 盲评：跑 `so.py blind --target <目标>`，按 [references/reviewer.md](references/reviewer.md) 派三个评审 agent。完成判据：达到通过线并写进 `reviews/`；不通过就回到第 2 或第 4 步，不出 PDF。
+5. 盲评：跑 `so.py blind --target <目标>`，按 [references/reviewer.md](references/reviewer.md) 派三个评审 agent。完成判据：在目标公司类型下达到通过线并写进 `reviews/`，其余类型的差距写进 `positioning.md`；不通过就回到第 2 或第 4 步，不出 PDF。
 6. 排版：跑 `so.py render zh` 和 `so.py render en`，读回 PDF。完成判据：`kangxi` 为空，`pages` 符合 standards.md 的篇幅要求，读回文字里搜得到目标关键词，观感专业（看一眼渲染结果）。
 7. 确认和定稿：把草稿路径、盲评结果和改了什么给用户；用户确认要投递或定稿时跑 `so.py render <lang> --final --name <公司岗位或"通用">`，投递版把 JD 原文存进 `applications/<YYYY-MM-DD-公司岗位>/jd.md`。完成判据：`pdf` 在数据目录 `final/`；告诉用户路径，复制到别处由他决定。
 8. `so.py save -m "<type(scope): 这次变了什么>"`。完成判据：`committed` 为真；`push` 为 `failed` 时告诉用户本地已保存。
