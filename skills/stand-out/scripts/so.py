@@ -16,7 +16,7 @@ render zh|en [--final --name 描述]
 blind [--target X] [--lang zh|en]
                              把简历和 market/bench/*.toml 转成同一格式的纯文本，去掉姓名、联系方式和合成标记，
                              打乱成 A、B、C… 写进评审包 build/blind/<X>/；对照表写到 build/blind-keys/<X>.json
-                             简历顶层 blind_mask = ["词"] 里的词（如开源项目名）换成 项目1、项目2…
+                             简历顶层 blind_mask 里的词（如开源项目名）换成化名：写成表 { 真名 = "化名" } 用给定化名；写成列表用 项目1、项目2…（占位符本身可能暴露真人，优先用表）
 save -m MESSAGE              git 提交并推送；推送失败保留本地提交，下次一起推
                              MESSAGE 用 Conventional Commits（如 docs(facts): add E12 agent-quay v0.3），
                              全局 commit-msg hook 会拦空泛的 subject，被拦时 error 里有原因，改写后重试
@@ -240,8 +240,10 @@ def cmd_blind(a):
     for s in sorted(set(secrets), key=len, reverse=True):
         docs = [(n, t.replace(s, "[候选人]")) for n, t in docs]
     masks = load_toml(user).get("blind_mask", [])
-    for i, m in enumerate(sorted(set(masks), key=len, reverse=True), 1):
-        docs = [(n, t.replace(m, f"项目{i}")) for n, t in docs]
+    pairs = sorted(masks.items() if isinstance(masks, dict) else
+                   [(m, f"项目{i}") for i, m in enumerate(masks, 1)], key=lambda kv: len(kv[0]), reverse=True)
+    for m, alias in pairs:
+        docs = [(n, t.replace(m, alias)) for n, t in docs]
     docs = [(n, t.replace("合成", "")) for n, t in docs]
     leaks = [s for s in secrets if any(s in t for _, t in docs)]
     if leaks:

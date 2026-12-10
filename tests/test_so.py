@@ -166,6 +166,19 @@ class BlindMask(Base):
         self.assertNotIn("blind_mask", text)
 
 
+class BlindAlias(Base):
+    def test_A2_5_blind_mask_table_uses_aliases(self):
+        """blind_mask 写成表时用给定化名，避免"项目1"这种占位符本身暴露真人。"""
+        self.seed()
+        (self.data / "resume/resume.zh.toml").write_text(
+            RESUME.replace('photo = "photo.png"', 'photo = "photo.png"\nblind_mask = { agent-quay = "devqueue" }')
+                  .replace("重构 IM 同步", "开源 agent-quay，重构 IM 同步"))
+        (self.data / "market/bench/top.toml").write_text(BENCH.format(v=1))
+        text = "\n".join(f.read_text() for f in Path(self.so("blind")["pack"]).glob("*.txt"))
+        self.assertNotIn("agent-quay", text)
+        self.assertIn("devqueue", text)
+
+
 class Render(Base):
     def setUp(self):
         super().setUp()
