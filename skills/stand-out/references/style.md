@@ -20,7 +20,7 @@
 
 ## 禁用
 - 不拿过程量当成果：提交次数、决策条数、文档页数只能作为份额或方法的佐证，不能单独当一条结果。
-极大、显著、业界领先、赋能、抓手、打通、闭环（除非是专有表达）、深度参与、多次、若干；英文 passionate, synergy, leverage（动词）, cutting-edge, world-class。
+- 词：极大、显著、业界领先、赋能、抓手、打通、闭环（除非是专有表达）、深度参与、多次、若干；英文 passionate, synergy, leverage（动词）, cutting-edge, world-class。
 
 ## 数字
 - 写口径和对比：从 X 到 Y、降低 N%（口径）、覆盖 N 端 / N 个团队。
