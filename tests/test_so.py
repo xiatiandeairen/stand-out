@@ -151,6 +151,21 @@ class BlindKeepsLocations(Base):
         self.assertNotIn("bench@example.com", text)
 
 
+class BlindMask(Base):
+    def test_A2_4_blind_mask_terms_replaced(self):
+        """简历里 blind_mask 列出的词（如开源项目名）在评审包里换成占位名，防止评审靠环境认出真人。"""
+        self.seed()
+        (self.data / "resume/resume.zh.toml").write_text(
+            RESUME.replace('photo = "photo.png"', 'photo = "photo.png"\nblind_mask = ["agent-quay"]')
+                  .replace("重构 IM 同步", "开源 agent-quay，重构 IM 同步"))
+        (self.data / "market/bench/top.toml").write_text(BENCH.format(v=1))
+        r = self.so("blind")
+        text = "\n".join(f.read_text() for f in Path(r["pack"]).glob("*.txt"))
+        self.assertNotIn("agent-quay", text)
+        self.assertIn("项目1", text)
+        self.assertNotIn("blind_mask", text)
+
+
 class Render(Base):
     def setUp(self):
         super().setUp()
