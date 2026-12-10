@@ -52,6 +52,7 @@
 } else { head }
 
 #for sec in d.at("sections", default: ()) {
+  if sec.at("pagebreak", default: false) { pagebreak() }  // 节上写 pagebreak = true 从新的一页开始
   section(sec.title)
   for e in sec.at("entries", default: ()) {
     block(breakable: true, above: 0.55em, below: 0.3em, {
