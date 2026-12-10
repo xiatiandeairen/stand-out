@@ -7,9 +7,9 @@
 #let muted = rgb("#5b6470")
 
 #set document(title: d.name + if zh { " · 简历" } else { " · Resume" })
-#set page(paper: "a4", margin: (x: 1.7cm, top: 1.4cm, bottom: 1.4cm))
-#set text(font: ("Helvetica Neue", "PingFang SC"), size: 9.8pt, lang: if zh { "zh" } else { "en" }, fill: rgb("#16191d"))
-#set par(justify: false, leading: 0.62em, spacing: 0.7em)
+#set page(paper: "a4", margin: (x: 1.6cm, top: 1.2cm, bottom: 1.1cm))
+#set text(font: ("Helvetica Neue", "PingFang SC"), size: 9.5pt, lang: if zh { "zh" } else { "en" }, fill: rgb("#16191d"))
+#set par(justify: false, leading: 0.58em, spacing: 0.65em)
 #show link: it => it
 
 #let section(title) = {
