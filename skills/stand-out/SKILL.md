@@ -19,7 +19,7 @@ disable-model-invocation: true
 ### 开头
 
 1. 跑 `so.py status`。完成判据：拿到 `data`、`stale`、`bar_version`、`bench_outdated`、`projects`、`unreferenced`；数据目录不存在时转到第 2 步，否则跳到第 3 步。
-2. 首次使用：问用户数据仓库要不要接私有远端（给 URL 或先不接），跑 `so.py init [--remote <URL>]`。完成判据：输出 `ok: true`。
+2. 首次使用：跑 `so.py init`。完成判据：输出 `ok: true`。
 3. 按用户这次要做的事，从下面各节里找到对应的情形。完成判据：用户读第一句就知道这次会产出什么、要他提供什么、大概要几轮。
 
 ### 出简历（每次都走完，前一步没做完不进下一步）
@@ -31,7 +31,7 @@ disable-model-invocation: true
 5. 盲评：跑 `so.py blind --target <目标>`，按 [references/reviewer.md](references/reviewer.md) 派三个评审 agent。完成判据：在目标公司类型下达到通过线并写进 `reviews/`，其余类型的差距写进 `positioning.md`；不通过就回到第 2 或第 4 步，不出 PDF。在两个版本之间取舍时按 reviewer.md 的"两版对比"决定。
 6. 排版：跑 `so.py render zh` 和 `so.py render en`，读回 PDF。完成判据：`kangxi` 为空，`pages` 符合 standards.md 的篇幅要求，读回文字里搜得到目标关键词，观感专业（看一眼渲染结果）。
 7. 确认和定稿：把草稿路径、盲评结果和改了什么给用户；用户确认要投递或定稿时跑 `so.py render <lang> --final --name <公司岗位或"通用">`，投递版把 JD 原文存进 `applications/<YYYY-MM-DD-公司岗位>/jd.md`。完成判据：`pdf` 在数据目录 `final/`；告诉用户路径，复制到别处由他决定。
-8. `so.py save -m "<type(scope): 这次变了什么>"`。完成判据：`committed` 为真；`push` 为 `failed` 时告诉用户本地已保存。
+8. `so.py save -m "<type(scope): 这次变了什么>"`。完成判据：`committed` 为真。
 
 ### 每次改了数据目录
 
@@ -84,6 +84,5 @@ disable-model-invocation: true
 | `status.unreferenced.*` | 还没被该处引用的事实；`anywhere` 是哪里都没用上的 |
 | `render.kangxi` | PDF 文字层里变成康熙部首的字，非空时招聘系统搜不到，要换字体 |
 | `blind.pack` / `blind.key` | 评审包目录（只给评审 agent）/ 对照表（只给你） |
-| `save.push` | `ok`、`failed`（本地提交已保留）、`no-remote` |
 
 退出码：0 成功，1 失败（输出里有 `error`），2 用法错误。

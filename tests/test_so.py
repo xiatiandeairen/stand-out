@@ -231,12 +231,12 @@ class MissingTypst(Base):
 
 
 class Save(Base):
-    def test_A7_3_push_failure_keeps_commit(self):
-        self.so("init", "--remote", str(self.tmp / "no-such-remote.git"))
+    def test_A7_3_save_commits_locally(self):
+        self.so("init")
         (self.data / "facts.md").write_text("# changed\n")
-        r = self.so("save", "-m", "docs(facts): record a sample entry for the push test")
-        self.assertTrue(r["committed"])
-        self.assertEqual(r["push"], "failed")
+        r = self.so("save", "-m", "docs(facts): record a sample entry for the save test")
+        self.assertEqual(r, {"ok": True, "committed": True})
+        self.assertFalse(self.so("save", "-m", "docs(facts): nothing changed")["committed"])
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 只读写数据目录；成品要不要复制到别处由用户自己决定。只用 Python 标准库；出 PDF 需要 typst（STAND_OUT_TYPST 可指定路径）。
 每个子命令输出一个 JSON 对象；退出码 0 成功，1 失败（有 error），2 用法错误。
 
-init [--remote URL]          建数据目录、模板文件、默认写作画像和 git 仓；已有文件一律保留；--remote 设置 origin
+init                         建数据目录、模板文件、默认写作画像和本地 git 仓；已有文件一律保留
 status                       事实条数、各处还没引用的事实、stale（事实或形象比简历新）、
                              bar_version 和 bench_outdated（合成候选人落后于标准线）、最新定稿
 render zh|en [--final --name 描述]
@@ -18,7 +18,7 @@ blind [--target X] [--lang zh|en] [--versus 另一版.toml]
                              打乱成 A、B、C… 写进评审包 build/blind/<X>/；对照表写到 build/blind-keys/<X>.json
                              带 --versus：只放当前版和另一版两份，用来比较两个版本（不混入合成候选人）
                              简历顶层 blind_mask 里的词（如开源项目名）换成化名：写成表 { 真名 = "化名" } 用给定化名；写成列表用 项目1、项目2…（占位符本身可能暴露真人，优先用表）
-save -m MESSAGE              git 提交并推送；推送失败保留本地提交，下次一起推
+save -m MESSAGE              把数据目录的改动提交进本地 git 仓；输出 committed（没有改动时为 false）
                              MESSAGE 用 Conventional Commits（如 docs(facts): add E12 agent-quay v0.3），
                              全局 commit-msg hook 会拦空泛的 subject，被拦时 error 里有原因，改写后重试
 
@@ -71,11 +71,7 @@ def cmd_init(a):
             created.append(str(rel))
     if not (DATA / ".git").exists():
         git("init", "-q")
-    if a.remote:
-        has = git("remote").stdout.split()
-        git("remote", "set-url" if "origin" in has else "add", "origin", a.remote)
-    out({"ok": True, "data": str(DATA), "created": created, "kept": kept,
-         "remote": git("remote", "get-url", "origin").stdout.strip() or None})
+    out({"ok": True, "data": str(DATA), "created": created, "kept": kept})
 
 
 def toml_refs(node, ids):
@@ -281,21 +277,13 @@ def cmd_save(a):
         if r.returncode:
             out({"ok": False, "error": r.stderr.strip()}, 1)
         committed = True
-    if not git("remote").stdout.strip():
-        push = "no-remote"
-    else:
-        try:
-            push = "ok" if git("push", "-u", "origin", "HEAD", timeout=120).returncode == 0 else "failed"
-        except subprocess.TimeoutExpired:
-            push = "failed"
-    ahead = git("rev-list", "--count", "@{u}..HEAD").stdout.strip() if push != "no-remote" else None
-    out({"ok": True, "committed": committed, "push": push, "unpushed_commits": int(ahead) if ahead and ahead.isdigit() else None})
+    out({"ok": True, "committed": committed})
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="cmd", required=True)
-    i = s.add_parser("init"); i.add_argument("--remote"); i.set_defaults(f=cmd_init)
+    s.add_parser("init").set_defaults(f=cmd_init)
     s.add_parser("status").set_defaults(f=cmd_status)
     r = s.add_parser("render"); r.add_argument("lang", choices=["zh", "en"]); r.add_argument("--final", action="store_true")
     r.add_argument("--name"); r.set_defaults(f=cmd_render)
