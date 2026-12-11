@@ -12,6 +12,7 @@ and writes Chinese and English resumes that must win a blind review before any P
 [![Python](https://img.shields.io/badge/python-3.11%2B%20stdlib-3776ab?logo=python&logoColor=white)](skills/stand-out/scripts/so.py)
 [![Typst](https://img.shields.io/badge/PDF-typst-239dad)](skills/stand-out/assets/typst/resume.typ)
 [![Skill language](https://img.shields.io/badge/skill%20text-Chinese-lightgrey)](skills/stand-out/SKILL.md)
+[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
 English · [简体中文](README.zh-CN.md)
 
@@ -53,6 +54,7 @@ agent  Blind review: 3 reviewers ranked 5 anonymised resumes (yours + 4 syntheti
 - [How it works](#how-it-works)
 - [Privacy](#privacy)
 - [Development](#development)
+- [License](#license)
 
 ## Why Stand Out
 
@@ -200,3 +202,7 @@ python3 -m unittest discover -s tests     # so.py behaviour, in a temp directory
 ```
 
 [`evals/run.py`](evals/run.py) checks the skill's behaviour by injecting a version of `SKILL.md` into an agent session and playing the scenarios in [`evals/scenarios.json`](evals/scenarios.json) against the sample data in `evals/fixtures/sample/`. When changing the skill, run it on `HEAD` before and on `work` after, and compare the two.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.

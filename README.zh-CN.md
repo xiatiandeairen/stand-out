@@ -12,6 +12,7 @@
 [![Python](https://img.shields.io/badge/python-3.11%2B%20stdlib-3776ab?logo=python&logoColor=white)](skills/stand-out/scripts/so.py)
 [![Typst](https://img.shields.io/badge/PDF-typst-239dad)](skills/stand-out/assets/typst/resume.typ)
 [![Skill language](https://img.shields.io/badge/skill%20text-Chinese-lightgrey)](skills/stand-out/SKILL.md)
+[![License](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#许可证)
 
 [English](README.md) · 简体中文
 
@@ -53,6 +54,7 @@ agent  盲评：3 位评审给 5 份去标识的简历排序（你的 + 4 份合
 - [原理](#原理)
 - [隐私](#隐私)
 - [参与开发](#参与开发)
+- [许可证](#许可证)
 
 ## 为什么需要 Stand Out
 
@@ -200,3 +202,7 @@ python3 -m unittest discover -s tests     # so.py 的行为测试，在临时目
 ```
 
 [`evals/run.py`](evals/run.py) 检查 skill 的行为：把某个版本的 `SKILL.md` 注入 agent 会话，用 `evals/fixtures/sample/` 里的样例数据逐轮跑 [`evals/scenarios.json`](evals/scenarios.json) 里的场景。改 skill 时，改前跑 `HEAD`、改后跑 `work`，对比两份结果。
+
+## 许可证
+
+可任选 [Apache License, Version 2.0](LICENSE-APACHE) 或 [MIT license](LICENSE-MIT)。
